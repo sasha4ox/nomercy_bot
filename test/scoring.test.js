@@ -83,6 +83,15 @@ test('a bare list gives those people the points', () => {
   assert.deepEqual(result.onScreen, []);
 });
 
+test('a comma-separated line gives those people the points', () => {
+  const line = 'Nova, L2026, shutnik, Bookmaker, Aleph, SlaveOfNova, G1DraponKa, Edllexy';
+  const roster = ['Nova', 'L2026', 'shutnik', 'Bookmaker', 'Aleph', 'SlaveOfNova', 'G1DraponKa', 'Edllexy'];
+  const caption = parseCaption(line);
+  const result = scoreSlots([], caption.aliases, roster, caption.extras);
+  assert.deepEqual(caption.extras, roster);
+  assert.deepEqual(result.credited, roster);
+});
+
 test('an arrow moves one saved point to the other nick', () => {
   const caption = parseCaption('Akito > Hades');
   assert.deepEqual(caption.transfers, [['Akito', 'Hades']]);

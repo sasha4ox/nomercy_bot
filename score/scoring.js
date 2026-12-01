@@ -24,6 +24,11 @@ function parseCaption(text) {
       extras.push(extra[1]);
       continue;
     }
+    const listed = namesIn(trimmed);
+    if (listed) {
+      extras.push(...listed);
+      continue;
+    }
     const name = NAME.exec(trimmed);
     if (name) extras.push(name[1]);
   }
@@ -32,6 +37,18 @@ function parseCaption(text) {
 
 function parseAliases(text) {
   return parseCaption(text).aliases;
+}
+
+function namesIn(line) {
+  const parts = line.split(',').map((part) => part.trim()).filter(Boolean);
+  if (parts.length < 2) return null;
+  const names = [];
+  for (const part of parts) {
+    const name = NAME.exec(part);
+    if (!name) return null;
+    names.push(name[1]);
+  }
+  return names;
 }
 
 function matchName(name, names) {
