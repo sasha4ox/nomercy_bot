@@ -110,6 +110,17 @@ test('a plus line does not score a person who is already credited', () => {
   assert.deepEqual(result.added, ['Happiness']);
 });
 
+test('L20zie still counts as L2026', () => {
+  const roster = ['Nova', 'shutnik', 'Nota2', 'G1DraponKa', 'Aleph', 'L2026', 'Bookmaker', 'Edllexy'];
+  const result = scoreSlots(
+    [['Nova'], ['shutnik'], ['Nota2'], ['G1DraponKa'], ['Aleph'], ['L20zie'], ['Bookmaker'], ['Edllexy']],
+    [],
+    roster,
+  );
+  assert.deepEqual(result.credited, roster);
+  assert.deepEqual(result.ignored, []);
+});
+
 test('roster keeps the digit the small reading lost', () => {
   const result = scoreSlots(
     [['Nova'], ['Edllexy', 'Edilesc'], ['shytnik'], ['Gibrapenka', 'GlDraponka']],

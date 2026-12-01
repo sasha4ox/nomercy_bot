@@ -230,7 +230,11 @@ async function candidatesAbove(rgb, white, stack) {
     const bandHeight = bandBottom - bandTop + 1;
     const topHeight = top.y1 - top.y0 + 1;
     const gap = bodyGap(region, bandTop, bandBottom, y1 - y0);
-    if (gap <= Math.max(2, topHeight) && bandHeight <= Math.max(6, topHeight * 2)) continue;
+    // Numbers painted on a bar only peek a little above its detected top.
+    // The target frame's CP bar is thicker than that margin, so a name sitting
+    // a full bar-height above it is still the name.
+    const onBar = Math.max(2, Math.floor(topHeight / 2));
+    if (gap <= onBar && bandHeight <= Math.max(6, topHeight * 2)) continue;
     const mask = sliceMask(region.data, region.width, 0, bandTop, region.width - 1, bandBottom);
     dropClassIcon(mask);
     const cleaned = [];

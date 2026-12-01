@@ -171,7 +171,7 @@ function unique(names) {
   return result;
 }
 
-const CONFUSIONS = ['1li', '0o', 'vw', 'mn'];
+const CONFUSIONS = ['1li', '0o', '2z', 'vw', 'mn'];
 
 function distance(left, right) {
   if (left === right) return 0;

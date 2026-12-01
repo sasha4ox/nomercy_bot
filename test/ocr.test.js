@@ -14,6 +14,13 @@ test('sample screenshot reads the party and applies a substitute', async () => {
   assert.deepEqual(result.credited, ['Nova', 'Ma3dai', 'shytnik', 'G1DraponKa']);
 });
 
+test('Nova is read from the target frame when the name sits one bar-height above CP', async () => {
+  const slots = await extractSlots(path.join(__dirname, 'fixtures', 'nova-target-frame.png'));
+  const roster = ['Nova', 'L2026', 'shytnik', 'Bookmaker', 'Aleph', 'SlaveOfNova', 'G1DraponKa', 'Edllexy'];
+  const result = scoreSlots(slots, [], roster);
+  assert.deepEqual(result.credited, ['Nova', 'L2026', 'shytnik', 'Bookmaker', 'Aleph', 'SlaveOfNova', 'G1DraponKa', 'Edllexy']);
+});
+
 test('Nova is read when the target HP bar is almost empty', async () => {
   const slots = await extractSlots(path.join(__dirname, 'fixtures', 'nova-low-hp.png'));
   const roster = ['Nova', 'Akita', 'Edllexy', 'L2026', 'G1DraponKa'];
